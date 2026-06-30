@@ -1,0 +1,91 @@
+import type { AuthUser, WeiboPost, WeiboUser } from "../types/weibo";
+
+export const currentUser: AuthUser = {
+  id: "u_current",
+  name: "开源微博用户",
+  handle: "opensource_weibo",
+  avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80",
+  verified: true,
+  description: "正在用 weiboclient 体验一个轻量、开源、跨平台的微博桌面客户端。",
+  followersCount: 12048,
+  followingCount: 286,
+  accessToken: "mock_access_token",
+};
+
+const users: WeiboUser[] = [
+  {
+    id: "u1",
+    name: "城市观察员",
+    handle: "city_notes",
+    avatarUrl: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&q=80",
+    verified: true,
+    description: "记录城市、公共空间和正在发生的事。",
+    followersCount: 582000,
+    followingCount: 418,
+  },
+  {
+    id: "u2",
+    name: "科技早餐",
+    handle: "tech_morning",
+    avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80",
+    verified: true,
+    description: "每天十分钟，读完值得看的科技变化。",
+    followersCount: 904000,
+    followingCount: 108,
+  },
+  {
+    id: "u3",
+    name: "生活切片",
+    handle: "daily_slice",
+    avatarUrl: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=160&q=80",
+    verified: false,
+    description: "慢慢写，慢慢拍。",
+    followersCount: 18430,
+    followingCount: 612,
+  },
+];
+
+export const mockPosts: WeiboPost[] = [
+  {
+    id: "p1",
+    author: users[0],
+    text: "今天的城市更新讨论很有意思：真正好的公共空间不是把人赶着走，而是让人自然地停下来。桌面端刷信息流时如果能少一点打扰，也会有同样的感觉。",
+    images: ["https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=80"],
+    createdAt: new Date(Date.now() - 1000 * 60 * 22).toISOString(),
+    source: "weiboclient",
+    repostsCount: 126,
+    commentsCount: 84,
+    likesCount: 1300,
+    liked: false,
+    category: "home",
+  },
+  {
+    id: "p2",
+    author: users[1],
+    text: "跨平台客户端的体验差距，通常不是框架决定的，而是细节决定的：启动速度、窗口状态、系统托盘、快捷键、通知、离线缓存，每一个都算数。",
+    images: [],
+    createdAt: new Date(Date.now() - 1000 * 60 * 74).toISOString(),
+    source: "微博网页版",
+    repostsCount: 342,
+    commentsCount: 209,
+    likesCount: 8800,
+    liked: true,
+    category: "hot",
+  },
+  {
+    id: "p3",
+    author: users[2],
+    text: "午后在咖啡店写完了一个草稿。天气热，但风从门口进来的时候很轻。",
+    images: [
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+    ],
+    createdAt: new Date(Date.now() - 1000 * 60 * 155).toISOString(),
+    source: "iPhone 客户端",
+    repostsCount: 18,
+    commentsCount: 42,
+    likesCount: 720,
+    liked: false,
+    category: "following",
+  },
+];
